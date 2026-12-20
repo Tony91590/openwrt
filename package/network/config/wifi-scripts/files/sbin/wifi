@@ -42,6 +42,7 @@ wifi_updown() {
 	[ enable = "$1" ] && {
 		ubus_wifi_cmd "$cmd" "$2"
 		ubus call network reload
+		sleep 10
 		cmd=up
 	}
 	[ reconf = "$1" ] && {
